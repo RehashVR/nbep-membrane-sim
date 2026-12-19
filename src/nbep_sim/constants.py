@@ -85,9 +85,17 @@ N2 = GasSpecies(
     molar_mass_kg_mol=0.028014,
     molecular_diameter_m=3.7e-10,
     ionization_energy_ev=15.58,
-    paschen_a_per_m_pa=13.6,  # PLACEHOLDER: Paschen A for N2, (Pa·m)^-1 — verify source
-    paschen_b_v_per_m_pa=365.0,  # PLACEHOLDER: Paschen B for N2, V/(Pa·m) — verify source
-    gamma_se=0.02,  # PLACEHOLDER: N2 secondary emission coefficient — verify source
+    # Paschen breakdown constants for N2, converted from textbook values
+    # A = 12 (cm·Torr)^-1 and B = 342 V/(cm·Torr) (Lieberman & Lichtenberg /
+    # Raizer). Using 1 cm·Torr = 1.33322 m·Pa:
+    #   A_SI = 12 / 1.33322 = 9.0 (m·Pa)^-1
+    #   B_SI = 342 / 1.33322 = 256.5 V/(m·Pa)
+    # Source: Lieberman & Lichtenberg, "Principles of Plasma Discharges and
+    # Materials Processing"; Raizer, "Gas Discharge Physics".
+    paschen_a_per_m_pa=9.0,
+    paschen_b_v_per_m_pa=256.5,
+    gamma_se=0.02,  # Typical secondary electron emission yield for metal
+    # electrodes (range ~0.01–0.05).
 )
 
 #: Molecular oxygen (O2).
