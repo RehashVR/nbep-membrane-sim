@@ -23,7 +23,11 @@ membrane:
   n2_permeance_gpu: 500.0
   selectivity_n2_o2: 40.0
   selectivity_n2_o: 25.0
-  permeate_pressure_pa: 2000.0
+  # Permeate-side pressure in Pa. At 200 km VLEO the compressed ram feed
+  # pressure is only ~2.4e-3 Pa, so this must be set well below that to keep
+  # a positive driving pressure across the membrane. 1.0e-3 Pa yields a small
+  # but positive permeate flow for the default baseline.
+  permeate_pressure_pa: 1.0e-3
 
 discharge:
   electrode_gap_m: 0.001

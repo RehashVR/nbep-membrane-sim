@@ -18,6 +18,9 @@ test = ["pytest>=8"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[project.scripts]
+nbep-sim = "nbep_sim.cli:main"
+
 [dependency-groups]
 dev = ["pytest", "ruff"]
 
