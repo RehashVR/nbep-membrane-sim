@@ -1,0 +1,33 @@
+# Baseline configuration for a 200 km VLEO satellite using a CNT selective
+# membrane and an N2 discharge stage.
+#
+# All pressures in Pa, areas in m^2, energies in eV/V, powers in W, unless
+# noted. Membrane permeance is in GPU.
+
+orbit:
+  altitude_km: 200.0
+  inclination_deg: 51.6
+  solar_flux_f107: 120.0
+  drag_coefficient: 2.2
+  satellite_frontal_area_m2: 4.0
+  dry_mass_kg: 120.0
+
+intake:
+  capture_area_m2: 0.5
+  collection_efficiency: 0.85
+  compression_ratio: 4.0
+
+membrane:
+  active_area_m2: 2.0
+  thickness_um: 100.0
+  n2_permeance_gpu: 500.0
+  selectivity_n2_o2: 40.0
+  selectivity_n2_o: 25.0
+  permeate_pressure_pa: 2000.0
+
+discharge:
+  electrode_gap_m: 0.001
+  applied_voltage_v: 3000.0
+  max_power_w: 500.0
+  thruster_efficiency: 0.35
+  specific_impulse_s: 250.0
